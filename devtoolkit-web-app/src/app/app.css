@@ -1,0 +1,152 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #0b1120;
+  color: #e2e8f0;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  min-height: 100vh;
+  padding: 1.25rem 0.85rem;
+  background: #111827;
+  color: #cbd5e1;
+}
+.brand,
+.user-summary,
+.sidebar-nav a,
+.disabled-link {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 0.65rem;
+  padding: 0 0.7rem 2rem;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand-mark,
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: #6366f1;
+  color: white;
+  font-weight: 800;
+}
+.sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.nav-label {
+  margin: 1rem 0 0.35rem 0.7rem;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sidebar-nav a,
+.disabled-link,
+.sidebar-footer a {
+  gap: 0.7rem;
+  padding: 0.7rem;
+  border-radius: 0.55rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active,
+.sidebar-footer a:hover,
+.sidebar-footer a.active {
+  background: #273449;
+  color: white;
+}
+.sidebar-nav i,
+.sidebar-footer i {
+  width: 1.2rem;
+  color: #94a3b8;
+  text-align: center;
+}
+.disabled-link {
+  cursor: default;
+  opacity: 0.55;
+}
+.disabled-link p-tag {
+  margin-left: auto;
+}
+.sidebar-footer {
+  border-top: 1px solid #273449;
+  padding-top: 1rem;
+}
+.user-summary {
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.1rem;
+}
+.user-name {
+  overflow: hidden;
+  flex: 1;
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #0b1120;
+}
+.login-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #0b1120;
+}
+.login-card {
+  width: min(25rem, calc(100vw - 2rem));
+  text-align: center;
+}
+.login-mark {
+  margin: 1.5rem auto 0;
+}
+.login-card p {
+  margin-bottom: 1.5rem;
+  color: var(--p-text-muted-color);
+}
+@media (max-width: 700px) {
+  .sidebar {
+    width: 68px;
+    padding-inline: 0.45rem;
+  }
+  .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .brand > span:last-child,
+  .nav-label,
+  .sidebar-nav a span,
+  .disabled-link span,
+  .sidebar-footer a span,
+  .user-name {
+    display: none;
+  }
+  .sidebar-nav a,
+  .disabled-link,
+  .sidebar-footer a,
+  .user-summary {
+    justify-content: center;
+  }
+  .disabled-link p-tag {
+    display: none;
+  }
+}
