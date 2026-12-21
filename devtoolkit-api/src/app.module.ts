@@ -8,6 +8,7 @@ import { AuthController } from './auth/auth.controller';
 import { RolesGuard } from './auth/roles.guard';
 import { HealthController } from './health/health.controller';
 import { LogAnalyzerModule } from './log-analyzer/log-analyzer.module';
+import { SqlAssistantModule } from './sql-assistant/sql-assistant.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { LogAnalyzerModule } from './log-analyzer/log-analyzer.module';
       ],
     }),
     LogAnalyzerModule,
+    SqlAssistantModule,
   ],
   controllers: [AppController, HealthController, AuthController],
   providers: [AppService, RolesGuard],

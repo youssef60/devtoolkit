@@ -23,10 +23,9 @@
         <a routerLink="/jwt-decoder" routerLinkActive="active"
           ><i class="pi pi-key"></i><span>JWT Decoder</span></a
         >
-        <span class="disabled-link"
-          ><i class="pi pi-database"></i><span>SQL Assistant</span
-          ><p-tag value="Soon" severity="secondary"
-        /></span>
+        <a routerLink="/sql-assistant" routerLinkActive="active"
+          ><i class="pi pi-database"></i><span>SQL Assistant</span></a
+        >
       </nav>
       <div class="sidebar-footer">
         @if (auth.hasRole('ADMIN')) {

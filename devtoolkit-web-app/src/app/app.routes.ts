@@ -40,6 +40,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'sql-assistant',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/sql-assistant/sql-assistant.component').then(
+        (module) => module.SqlAssistantComponent,
+      ),
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard',

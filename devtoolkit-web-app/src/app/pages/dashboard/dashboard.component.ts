@@ -56,15 +56,19 @@ import { AuthService } from '../../core/auth/auth.service';
           </p-card>
         </a>
 
-        <p-card class="tool-card muted-card">
+        <a class="tool-card-link" routerLink="/sql-assistant">
+          <p-card class="tool-card featured">
           <ng-template #header
-            ><div class="tool-icon muted-icon"><i class="pi pi-database"></i></div
+            ><div class="tool-icon"><i class="pi pi-database"></i></div
           ></ng-template>
           <ng-template #title>SQL Assistant</ng-template>
-          <ng-template #subtitle>Coming soon</ng-template>
-          <p>Explain queries, generate SQL and explore optimizations.</p>
-          <ng-template #footer><p-tag value="Coming soon" severity="secondary" /></ng-template>
-        </p-card>
+          <ng-template #subtitle>Explain and improve SQL</ng-template>
+          <p>Generate suggestions, diagnose PostgreSQL errors, and create TypeORM examples.</p>
+          <ng-template #footer
+            ><span class="open-tool">Open assistant <i class="pi pi-arrow-right"></i></span
+          ></ng-template>
+          </p-card>
+        </a>
       </section>
     </main>
   `,
