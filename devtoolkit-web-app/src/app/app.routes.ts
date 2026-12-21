@@ -32,6 +32,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'jwt-decoder',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/jwt-decoder/jwt-decoder.component').then(
+        (module) => module.JwtDecoderComponent,
+      ),
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard',

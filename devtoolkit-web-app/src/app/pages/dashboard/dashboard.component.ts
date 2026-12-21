@@ -42,6 +42,20 @@ import { AuthService } from '../../core/auth/auth.service';
           </p-card>
         </a>
 
+        <a class="tool-card-link" routerLink="/jwt-decoder">
+          <p-card class="tool-card featured">
+            <ng-template #header
+              ><div class="tool-icon"><i class="pi pi-key"></i></div
+            ></ng-template>
+            <ng-template #title>JWT Decoder</ng-template>
+            <ng-template #subtitle>Inspect tokens locally</ng-template>
+            <p>Decode JWT headers, claims, and expiration details without sending the token anywhere.</p>
+            <ng-template #footer
+              ><span class="open-tool">Decode a token <i class="pi pi-arrow-right"></i></span
+            ></ng-template>
+          </p-card>
+        </a>
+
         <p-card class="tool-card muted-card">
           <ng-template #header
             ><div class="tool-icon muted-icon"><i class="pi pi-database"></i></div
