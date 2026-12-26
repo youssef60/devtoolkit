@@ -1,0 +1,7 @@
+.env.deploy
+
+# Local deployment and generated files
+*.local
+node_modules/
+dist/
+coverage/

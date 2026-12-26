@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, timeout } from 'rxjs';
 
+import { getAppConfig } from '../app-config';
+
 export interface NormalizedLog {
   timestamp?: string;
   level: 'ERROR' | 'WARN' | 'INFO' | 'DEBUG' | 'UNKNOWN';
@@ -30,7 +32,7 @@ export interface LogAnalysisResponse {
 @Injectable({ providedIn: 'root' })
 export class LogAnalyzerService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/log-analyzer/analyze';
+  private readonly apiUrl = `${getAppConfig().apiBaseUrl}/log-analyzer/analyze`;
 
   analyze(logs: string, service?: string, environment?: string): Observable<LogAnalysisResponse> {
     return this.http
