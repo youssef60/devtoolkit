@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-keycloak}
+      POSTGRES_USER: ${POSTGRES_USER:-keycloak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.deploy}
+    volumes:
+      - keycloak-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3
+    restart: unless-stopped
+    command: start-dev --http-port=8080
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?Set KEYCLOAK_ADMIN_USERNAME in .env.deploy}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in .env.deploy}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-keycloak}
+      KC_DB_USERNAME: ${POSTGRES_USER:-keycloak}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.deploy}
+      KC_HTTP_ENABLED: 'true'
+      KC_HOSTNAME: ${PUBLIC_HOST:?Set PUBLIC_HOST in .env.deploy}:8082
+      KC_HOSTNAME_STRICT: 'false'
+    ports:
+      - '8082:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./devtoolkit-api
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      KEYCLOAK_ISSUER: ${PUBLIC_KEYCLOAK_URL:?Set PUBLIC_KEYCLOAK_URL in .env.deploy}/realms/devtoolkit
+      KEYCLOAK_AUDIENCE: devtoolkit-api
+      FREELLMAPI_URL: ${FREELLMAPI_URL:-http://host.docker.internal:31415}
+      FREELLMAPI_API_KEY: ${FREELLMAPI_API_KEY:-}
+      FREELLMAPI_MODEL: ${FREELLMAPI_MODEL:-auto}
+      FREELLMAPI_TIMEOUT_MS: ${FREELLMAPI_TIMEOUT_MS:-15000}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    expose:
+      - '3000'
+    depends_on:
+      - keycloak
+
+  web:
+    build:
+      context: ./devtoolkit-web-app
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: /api
+      KEYCLOAK_URL: ${PUBLIC_KEYCLOAK_URL:?Set PUBLIC_KEYCLOAK_URL in .env.deploy}
+      KEYCLOAK_REALM: devtoolkit
+      KEYCLOAK_CLIENT_ID: devtoolkit-web
+    ports:
+      - '80:80'
+    depends_on:
+      - api
+
+volumes:
+  keycloak-db:

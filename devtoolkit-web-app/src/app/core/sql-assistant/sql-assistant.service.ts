@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, timeout } from 'rxjs';
 
+import { getAppConfig } from '../app-config';
+
 export type SqlAssistantTask =
   | 'explain'
   | 'generate'
@@ -23,7 +25,7 @@ export interface SqlAssistantResponse {
 @Injectable({ providedIn: 'root' })
 export class SqlAssistantService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/sql-assistant/assist';
+  private readonly apiUrl = `${getAppConfig().apiBaseUrl}/sql-assistant/assist`;
 
   assist(
     task: SqlAssistantTask,

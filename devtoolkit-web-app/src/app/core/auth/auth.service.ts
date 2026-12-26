@@ -2,6 +2,8 @@ import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import Keycloak from 'keycloak-js';
 
+import { getAppConfig } from '../app-config';
+
 export interface AuthUser {
   id: string;
   username?: string;
@@ -16,11 +18,12 @@ export interface AuthUser {
 })
 export class AuthService {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly config = getAppConfig();
 
   private readonly keycloak = new Keycloak({
-    url: 'http://localhost:8082',
-    realm: 'devtoolkit',
-    clientId: 'devtoolkit-web',
+    url: this.config.keycloakUrl,
+    realm: this.config.keycloakRealm,
+    clientId: this.config.keycloakClientId,
   });
 
   readonly isAuthenticated = signal(false);
