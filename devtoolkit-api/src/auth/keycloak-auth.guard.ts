@@ -19,9 +19,11 @@ export class KeycloakAuthGuard implements CanActivate {
 
   private readonly audience = process.env.KEYCLOAK_AUDIENCE ?? 'devtoolkit-api';
 
-  private readonly jwks = createRemoteJWKSet(
-    new URL(`${this.issuer}/protocol/openid-connect/certs`),
-  );
+  private readonly jwksUrl =
+    process.env.KEYCLOAK_JWKS_URL ??
+    `${this.issuer}/protocol/openid-connect/certs`;
+
+  private readonly jwks = createRemoteJWKSet(new URL(this.jwksUrl));
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context
@@ -65,7 +67,7 @@ export class KeycloakAuthGuard implements CanActivate {
           : String(error);
 
       this.logger.warn(
-        `Rejected invalid access token: ${request.method} ${request.originalUrl}; expectedIssuer=${this.issuer}; expectedAudience=${this.audience}; reason=${details}`,
+        `Rejected invalid access token: ${request.method} ${request.originalUrl}; expectedIssuer=${this.issuer}; expectedAudience=${this.audience}; jwksUrl=${this.jwksUrl}; reason=${details}`,
       );
       throw new UnauthorizedException('Invalid or expired access token');
     }

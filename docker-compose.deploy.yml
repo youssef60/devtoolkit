@@ -41,6 +41,7 @@ services:
     environment:
       PORT: 3000
       KEYCLOAK_ISSUER: ${PUBLIC_KEYCLOAK_URL:?Set PUBLIC_KEYCLOAK_URL in .env.deploy}/realms/devtoolkit
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/devtoolkit/protocol/openid-connect/certs
       KEYCLOAK_AUDIENCE: devtoolkit-api
       FREELLMAPI_URL: ${FREELLMAPI_URL:-http://host.docker.internal:31415}
       FREELLMAPI_API_KEY: ${FREELLMAPI_API_KEY:-}
