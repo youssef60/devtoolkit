@@ -9,12 +9,13 @@ sudo apt update
 sudo apt install -y git
 git clone https://github.com/youssef60/devtoolkit.git
 cd devtoolkit
-git checkout feature/sql-assistant
+git checkout main
+git pull origin main
 cp .env.deploy.example .env.deploy
 nano .env.deploy
 ```
 
-Set `PUBLIC_HOST` to the VM's LAN address, for example `192.168.3.230`, and replace both example passwords. Do not commit `.env.deploy`.
+Set `PUBLIC_HOST` to the VM's current LAN address and set `PUBLIC_KEYCLOAK_URL` to that same address on port `8082`. The current VM address is `192.168.3.83`. Replace both example passwords. Do not commit `.env.deploy`.
 
 ## 2. Start the stack
 
@@ -33,14 +34,14 @@ docker compose --env-file .env.deploy -f docker-compose.deploy.yml logs -f api
 The application is available at:
 
 ```text
-Frontend: http://192.168.3.230
-API health: http://192.168.3.230/api/health
-Keycloak: http://192.168.3.230:8082
+Frontend: http://192.168.3.83
+API health: http://192.168.3.83/api/health
+Keycloak: http://192.168.3.83:8082
 ```
 
 ## 3. Configure Keycloak
 
-Open `http://192.168.3.230:8082`, sign in with the credentials from `.env.deploy`, and configure the `devtoolkit` realm.
+Open `http://192.168.3.83:8082`, sign in with the credentials from `.env.deploy`, and configure the `devtoolkit` realm.
 
 Create these clients:
 
@@ -50,8 +51,8 @@ Create these clients:
 For `devtoolkit-web`, use these development VM settings:
 
 ```text
-Valid redirect URIs: http://192.168.3.230/*
-Web origins:         http://192.168.3.230
+Valid redirect URIs: http://192.168.3.83/*
+Web origins:         http://192.168.3.83
 ```
 
 Keep the audience mapper on `devtoolkit-web`:
@@ -67,13 +68,13 @@ Create realm roles named `ADMIN` and `USER`, then assign them to test users.
 ## 4. Test the stack
 
 ```bash
-curl http://192.168.3.230/api/health
+curl http://192.168.3.83/api/health
 ```
 
 Open the frontend in a browser:
 
 ```text
-http://192.168.3.230
+http://192.168.3.83
 ```
 
 Log in through Keycloak and test the dashboard, JSON Formatter, Log Analyzer, SQL Assistant, and JWT Decoder.
