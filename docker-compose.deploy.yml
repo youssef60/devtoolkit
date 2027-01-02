@@ -34,6 +34,33 @@ services:
       postgres:
         condition: service_healthy
 
+  freellmapi:
+    image: ghcr.io/tashfeenahmed/freellmapi:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      ENCRYPTION_KEY: ${FREELLMAPI_ENCRYPTION_KEY:?Set FREELLMAPI_ENCRYPTION_KEY in .env.deploy}
+      FREELLMAPI_HOST_BIND: ${FREELLMAPI_PUBLISH_HOST:-0.0.0.0}
+    ports:
+      - '${FREELLMAPI_PUBLISH_HOST:-0.0.0.0}:31415:3001'
+    expose:
+      - '3001'
+    volumes:
+      - freellmapi-data:/app/server/data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/api/ping').then((res) => { if (!res.ok) process.exit(1); }).catch(() => process.exit(1));",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
   api:
     build:
       context: ./devtoolkit-api
@@ -43,16 +70,17 @@ services:
       KEYCLOAK_ISSUER: ${PUBLIC_KEYCLOAK_URL:?Set PUBLIC_KEYCLOAK_URL in .env.deploy}/realms/devtoolkit
       KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/devtoolkit/protocol/openid-connect/certs
       KEYCLOAK_AUDIENCE: devtoolkit-api
-      FREELLMAPI_URL: ${FREELLMAPI_URL:-http://host.docker.internal:31415}
+      FREELLMAPI_URL: http://freellmapi:3001
       FREELLMAPI_API_KEY: ${FREELLMAPI_API_KEY:-}
       FREELLMAPI_MODEL: ${FREELLMAPI_MODEL:-auto}
       FREELLMAPI_TIMEOUT_MS: ${FREELLMAPI_TIMEOUT_MS:-15000}
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
     expose:
       - '3000'
     depends_on:
-      - keycloak
+      keycloak:
+        condition: service_started
+      freellmapi:
+        condition: service_healthy
 
   web:
     build:
@@ -70,3 +98,4 @@ services:
 
 volumes:
   keycloak-db:
+  freellmapi-data:
