@@ -2,6 +2,7 @@ import {
   CanActivate,
   ExecutionContext,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
@@ -11,6 +12,8 @@ import { AuthenticatedUser } from './auth.types';
 
 @Injectable()
 export class KeycloakAuthGuard implements CanActivate {
+  private readonly logger = new Logger(KeycloakAuthGuard.name);
+
   private readonly issuer =
     process.env.KEYCLOAK_ISSUER ?? 'http://localhost:8082/realms/devtoolkit';
 
@@ -27,6 +30,9 @@ export class KeycloakAuthGuard implements CanActivate {
     const authorization = request.headers.authorization;
 
     if (!authorization?.startsWith('Bearer ')) {
+      this.logger.warn(
+        `Rejected request without Bearer token: ${request.method} ${request.originalUrl}`,
+      );
       throw new UnauthorizedException('Bearer token is required');
     }
 
@@ -52,7 +58,15 @@ export class KeycloakAuthGuard implements CanActivate {
       request.user = user;
 
       return true;
-    } catch {
+    } catch (error) {
+      const details =
+        error instanceof Error
+          ? `${error.name}${'code' in error ? ` code=${String(error.code)}` : ''}: ${error.message}`
+          : String(error);
+
+      this.logger.warn(
+        `Rejected invalid access token: ${request.method} ${request.originalUrl}; expectedIssuer=${this.issuer}; expectedAudience=${this.audience}; reason=${details}`,
+      );
       throw new UnauthorizedException('Invalid or expired access token');
     }
   }
