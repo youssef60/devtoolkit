@@ -26,7 +26,7 @@ services:
       KC_DB_USERNAME: ${POSTGRES_USER:-keycloak}
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.deploy}
       KC_HTTP_ENABLED: 'true'
-      KC_HOSTNAME: ${PUBLIC_HOST:?Set PUBLIC_HOST in .env.deploy}:8082
+      KC_HOSTNAME: ${PUBLIC_KEYCLOAK_URL:?Set PUBLIC_KEYCLOAK_URL in .env.deploy}
       KC_HOSTNAME_STRICT: 'false'
     ports:
       - '8082:8080'
